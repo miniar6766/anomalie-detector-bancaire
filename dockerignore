@@ -1,0 +1,27 @@
+# Fichiers Python inutiles
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Scripts d'entraînement (pas besoin dans le conteneur de prod)
+train_autoencoder.py
+evaluate_model.py
+generate_normal_dataset.py
+inject_anomalies.py
+
+# Images de résultats
+*.png
+
+# Git
+.git/
+.gitignore
+
+# Environnement virtuel
+venv/
+env/
+.env
+
+# Fichiers temporaires
+*.tmp
+*.log

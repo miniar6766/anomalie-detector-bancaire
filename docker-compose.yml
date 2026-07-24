@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+
+  api:
+    # ── Construction de l'image depuis le Dockerfile ──────────────────────────
+    build: .
+    container_name: anomalie-detector-api
+
+    # ── Port : machine_hôte:conteneur ────────────────────────────────────────
+    ports:
+      - "8000:8000"
+
+    # ── Volumes : partager les fichiers entre PC et conteneur ─────────────────
+    # Permet de mettre à jour le modèle sans reconstruire l'image
+    volumes:
+      - ./banking_transactions.db:/app/banking_transactions.db
+      - ./autoencoder_model.pth:/app/autoencoder_model.pth
+      - ./scaler.pkl:/app/scaler.pkl
+
+    # ── Variables d'environnement ─────────────────────────────────────────────
+    environment:
+      - PYTHONUNBUFFERED=1
+
+    # ── Redémarrage automatique si crash ─────────────────────────────────────
+    restart: unless-stopped
+
+    # ── Vérification santé du conteneur ──────────────────────────────────────
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
